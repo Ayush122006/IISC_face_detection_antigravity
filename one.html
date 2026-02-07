@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neighborhood Safety & Animal Welfare</title>
+    
+    <script>
+        function showSection(sectionId) {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('lost-found').style.display = 'none';
+            document.getElementById('adopt').style.display = 'none';
+            document.getElementById('safety-alerts').style.display = 'none';
+            document.getElementById(sectionId).style.display = 'block';
+        }
+
+        window.onload = function () {
+            document.getElementById('intro').style.display = 'block';
+            document.getElementById('lost-found').style.display = 'none';
+            document.getElementById('adopt').style.display = 'none';
+            document.getElementById('safety-alerts').style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Neighborhood Safety & Animal Welfare</h1>
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showSection('lost-found')">Lost & Found Pets</a></li>
+                <li><a href="#" onclick="showSection('adopt')">Pet Adoption</a></li>
+                <li><a href="#" onclick="showSection('safety-alerts')">Safety Alerts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="intro">
+        <h2>Welcome to Neighborhood Safety & Animal Welfare</h2>
+        <p>We are committed to ensuring the safety of animals and keeping our neighborhood secure. Use the navigation links above to report lost pets, find adoptable animals, or stay informed about safety alerts.</p>
+    </section>
+
+    <section id="lost-found">
+        <h2>Lost & Found Pets</h2>
+        <form id="reportForm">
+            <label for="pet-name">Pet Name:</label>
+            <input type="text" id="pet-name" required><br>
+            <label for="pet-description">Description:</label>
+            <textarea id="pet-description" required></textarea><br>
+            <button type="submit">Report Pet</button>
+        </form>
+        <div id="pet-list"></div>
+    </section>
+
+    <section id="adopt">
+        <h2>Pet Adoption</h2>
+        <p>Find your new furry friend! Check out pets available for adoption:</p>
+        <button id="showPets">Show Available Pets</button>
+        <div id="adopted-pets"></div>
+    </section>
+
+    <section id="safety-alerts">
+        <h2>Safety Alerts</h2>
+        <form id="safetyForm">
+            <label for="alert-message">Safety Alert:</label>
+            <textarea id="alert-message" required></textarea><br>
+            <button type="submit">Submit Alert</button>
+        </form>
+        <div id="alert-list"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Neighborhood Safety & Animal Welfare</p>
+    </footer>
+</body>
+</html>
